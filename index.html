@@ -21,7 +21,7 @@
   p{margin:0 0 12px}.card>:last-child{margin-bottom:0}
   ol{margin:0 0 14px;padding-left:22px}li{margin-bottom:8px;padding-left:4px}
   .g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-  .f{margin-bottom:14px;min-width:0}
+  .f{margin-bottom:14px;min-width:0}.full{grid-column:1/-1}
   .f label,legend{display:block;font-size:14px;font-weight:600;margin-bottom:5px;padding:0}
   .opt{font-weight:400;color:var(--muted)}
   .req{color:var(--warn)}
@@ -96,11 +96,12 @@
     <p class="opt" style="font-size:14px"><span class="req">*</span> wajib diisi</p>
     <div class="g2">
       <div class="f"><label for="nama">Nama lengkap <span class="req">*</span></label><input id="nama" autocomplete="name" maxlength="150"></div>
-      <div class="f"><label for="jabatan">Jabatan</label><input id="jabatan" autocomplete="organization-title" maxlength="150"></div>
-      <div class="f"><label for="perusahaan">Nama perusahaan <span class="req">*</span></label><input id="perusahaan" autocomplete="organization" maxlength="150"></div>
-      <div class="f"><label for="project">Nama project</label><input id="project" autocomplete="off" maxlength="200"></div>
+      <div class="f"><label for="jabatan">Jabatan <span class="opt">(opsional)</span></label><input id="jabatan" autocomplete="organization-title" maxlength="150"></div>
+      <div class="f full"><label for="perusahaan">Nama perusahaan <span class="req">*</span></label><input id="perusahaan" autocomplete="organization" maxlength="150"></div>
       <div class="f"><label for="email">Email <span class="req">*</span></label><input id="email" type="email" autocomplete="email" maxlength="200"></div>
       <div class="f"><label for="whatsapp">Nomor WhatsApp <span class="req">*</span></label><input id="whatsapp" type="tel" autocomplete="tel" maxlength="30" placeholder="08… atau +62…"></div>
+      <div class="f"><label for="project">Nama project <span class="opt">(opsional)</span></label><input id="project" autocomplete="off" maxlength="200" placeholder="Contoh: Villa Bali"></div>
+      <div class="f"><label for="file">Nama file <span class="opt">(opsional)</span></label><input id="file" autocomplete="off" maxlength="200" placeholder="Contoh: Villa Bali R2.skp"></div>
     </div>
     <fieldset id="fsSetuju" style="margin-top:6px">
       <legend>Dengan ini, saya setuju dengan pernyataan di atas <span class="req">*</span></legend>
@@ -135,8 +136,8 @@ document.querySelectorAll("[data-s]").forEach(e => e.textContent = PEMILIK_PENDE
 $("ttdKet").textContent = TTD_WAJIB ? "*" : "(opsional)";
 $("ttdKet").className = TTD_WAJIB ? "req" : "opt";
 
-const FIELD = ["nama","jabatan","perusahaan","project","email","whatsapp"];
-const LABEL = {nama:"Nama lengkap",jabatan:"Jabatan",perusahaan:"Nama perusahaan",project:"Nama project",email:"Email",whatsapp:"Nomor WhatsApp"};
+const FIELD = ["nama","jabatan","perusahaan","email","whatsapp","project","file"];
+const LABEL = {nama:"Nama lengkap",jabatan:"Jabatan",perusahaan:"Nama perusahaan",project:"Nama project",file:"Nama file",email:"Email",whatsapp:"Nomor WhatsApp"};
 const setuju = () => (document.querySelector("[name=setuju]:checked") || {}).value || "";
 const idBaru = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
 let kirimId = idBaru();
